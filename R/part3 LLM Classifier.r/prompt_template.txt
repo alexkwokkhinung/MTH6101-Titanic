@@ -1,0 +1,14 @@
+You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: {Pclass}
+Sex: {Sex}
+Age: {Age}
+Number of siblings or spouses aboard: {SibSp}
+Fare: {Fare}
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger.

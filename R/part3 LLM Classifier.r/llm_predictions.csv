@@ -1,0 +1,31 @@
+case,llm_prediction,explanation
+C01,0,"Second-class men had low survival rates, and a 52-year-old man travelling without a spouse or siblings was unlikely to be prioritized for lifeboats."
+C02,1,"Young women were prioritized for lifeboats, and an 18-year-old woman has better-than-even odds even in third class."
+C03,0,Young adult men in third class had very low survival rates.
+C04,0,"Second-class men had low survival rates, and being 37 gave no age advantage."
+C05,0,"Large third-class families fared very poorly, which outweighs the usual advantage for young boys."
+C06,1,A first-class woman paying a very high fare was among the most likely groups to survive.
+C07,0,"Older first-class men survived at modest rates, and age 50 works against survival."
+C08,1,Second-class women survived at very high rates.
+C09,1,"A woman in her early 30s travelling alone is more likely than not to have been given a lifeboat place, even in third class."
+C10,1,Second-class women survived at very high rates.
+C11,0,Teenage and young adult males in third class had very low survival rates.
+C12,0,Adult men in third class had very low survival rates.
+C13,0,A 19-year-old man in third class falls in the lowest-survival group.
+C14,0,A 35-year-old man in third class falls in the lowest-survival group.
+C15,0,"Women aged 60 and over in third class survived less often than younger women, and class works against her."
+C16,1,A first-class woman with a high fare was very likely to survive.
+C17,1,A young woman travelling alone on a low fare is more likely than not to have survived.
+C18,0,Adult men in third class had very low survival rates.
+C19,0,"First-class men survived only about a third of the time, and age 56 lowers the odds further."
+C20,0,A first-class man with a mid-range fare and no family aboard was less likely to survive than not.
+C21,1,First-class women had the highest survival rates of any group.
+C22,0,"Second-class men had low survival rates, and a 23-year-old man has no age advantage."
+C23,0,A 40-year-old third-class woman with a low fare has slightly below even odds.
+C24,0,A middle-aged first-class man with a modest family size was more likely to die than survive.
+C25,1,"A woman travelling with one relative was more likely to be placed in a lifeboat than not, despite third class."
+C26,0,A first-class man in his 30s with no family aboard survived less than half the time.
+C27,0,A 45-year-old first-class man was more likely to have died than survived.
+C28,0,Young adult men in third class had very low survival rates.
+C29,1,Second-class women survived at very high rates.
+C30,0,A 37-year-old third-class woman travelling alone with a low fare has slightly below even odds.
