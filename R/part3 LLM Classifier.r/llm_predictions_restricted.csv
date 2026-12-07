@@ -1,0 +1,31 @@
+case,llm_prediction,explanation
+C01,0,"Second class with a mid-range fare gives no clear advantage, and no other feature points toward survival."
+C02,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C03,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C04,0,"Second class with a mid-range fare gives no clear advantage, and no other feature points toward survival."
+C05,0,"Third class despite a higher fare, and no other feature gives a clear reason to expect survival."
+C06,1,First class with a very high fare suggests the most favourable position and best access to safety.
+C07,1,First class with a high fare suggests a favourable position and good access to safety.
+C08,0,"Second class with a mid-range fare gives no clear advantage, and no other feature points toward survival."
+C09,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C10,0,"Second class with a mid-range fare gives no clear advantage, and no other feature points toward survival."
+C11,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C12,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C13,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C14,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C15,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C16,1,First class with a high fare suggests a favourable position and good access to safety.
+C17,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C18,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C19,1,First class suggests a favourable position and good access to safety.
+C20,1,First class suggests a favourable position and good access to safety.
+C21,1,First class with a high fare suggests a favourable position and good access to safety.
+C22,0,"Second class with a mid-range fare gives no clear advantage, and no other feature points toward survival."
+C23,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C24,1,First class suggests a favourable position and good access to safety.
+C25,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C26,1,First class suggests a favourable position and good access to safety.
+C27,1,First class with a high fare suggests a favourable position and good access to safety.
+C28,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
+C29,0,"Second class with a mid-range fare gives no clear advantage, and no other feature points toward survival."
+C30,0,"Third class with a low fare suggests a less favourable position, and no other feature gives a reliable reason to expect survival."
