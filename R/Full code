@@ -14,7 +14,6 @@ summary(train) # some stats from the table like number of NA's (All in Age)
 nrow(train) # number of rows in the table train
 summary(train$Age) # stats from the column Age only
 
-
 #Clean dataset
 train_clean <- train[complete.cases(train),] # table of cases without NA's
 nrow(train_clean) # see how many rows in the cleaned table
@@ -32,9 +31,7 @@ table(train$Survived)# number of people that survived(1) and number of people th
 mean(new_clean$Survived) # proportion of people that survived in clean
 mean(train$Survived)# proportion of people that survived in original set. can see it's slightly less than for clean
 
-
 #How is survival associated with each predictor
-
 tapply(new_clean$Survived, new_clean$Sex, mean) # table for survival rate by sex
 tapply(new_clean$Survived, new_clean$SibSp, mean) # table for survival rate by SibSp
 tapply(new_clean$Survived, new_clean$Pclass, mean) # table for survival rate by class
@@ -52,9 +49,7 @@ barplot(tapply(new_clean$Survived, new_clean$Parch, mean), main="Survival rate b
 boxplot(Age~Survived, data=new_clean, main="Age by outcome", ylab="Age", xlab="Died/Survived")
 boxplot(Fare~Survived, data=new_clean, main="Fare by outcome", ylab="Fare", xlab="Died/Survived")
 
-
 #Create random stratified training and test sets
-
 nc_survived <- which(new_clean$Survived==1)
 nc_died <- which(new_clean$Survived==0)
 set.seed(1) # fixed starting point for random number generator in r
@@ -65,17 +60,13 @@ intersect(training, test) # Checks there are no rows in both sets, should return
 anyDuplicated(training) # Check for repeated rows in training, should return 0
 anyDuplicated(test) # Check for repeated rows in test, should return 0
 
-
 #Check training and test sets are stratified
-
 prop.table(table(new_clean$Survived))
 prop.table(table(new_clean$Survived[training]))
 prop.table(table(new_clean$Survived[test]))
 #Checks each set to see if the proportion of passengers that have survived and dies is roughly the same
 
-
 #Fit logistic model and check predictive performance
-
 M1 <- glm(Survived ~ Pclass+Sex+Age+SibSp+Parch+Fare+Embarked, data=new_clean[training,], family="binomial") # Fits logistic model using the log of the odds (p/1-p) to training rows
 P1 <- predict.glm(object=M1, newdata=new_clean[test, ], type="response") # computes z then returns a vector of predicted probabilities for each passenger (converts log-odds to probability) one per test row between 0 and 1. p is the probability that a passenger survives. 
 
@@ -110,8 +101,6 @@ conf0.0 <- table(new_clean$Survived[test], threshold3) # when the threshold is 0
 conf0.0
 
 #Plot ROC curve and check AUC
-
-library(pROC) # Loads package for ROC 
 roc_curve <- roc(response=new_clean$Survived[test], predictor=P1) 
 plot(roc_curve) # plots ROC curve. y axis is rate of people that actually survived that model says survived (Sensitivity). x axis (from right to left) is the share of people who died that the model guessed as non-survivors (Specificity). each point in the curve is one threshold.
 auc(roc_curve) # Area under roc curve. shows if we picked a survivor and a non-survivor from the test set at random whats the probability p (i.e. the probability of survival that the model gives) is greater for the survivor than the non-survivor.
