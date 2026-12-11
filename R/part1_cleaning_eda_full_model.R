@@ -100,7 +100,7 @@ specificity0.5 <- TN0.5/(TN0.5+FP0.5)# Deaths the model caught divided by all ac
 specificity0.5
 baseline_accuracy <- (TN0.5+FP0.5)/(TP0.5+TN0.5+FP0.5+FN0.5)# TN + FP is every passenger who actually died so this is the share of non-survivors in the test rows. That is the accuracy of a model that predicts "died" for everyone. Stores a single number between 0 and 1.
 baseline_accuracy
-baseline0.5>accuracy0.5 # Asks whether the model that says everyone dies beats the our model.
+baseline_accuracy>accuracy0.5 # Asks whether the model that says everyone dies beats the our model.
 threshold2 <- 1*(P1>0.3)
 conf0.3 <- table(new_clean$Survived[test], threshold2)
 conf0.3
