@@ -19,7 +19,7 @@ colSums(is.na(new_clean)) # CHECK how many entries in each column are NA, should
 
 #Compare clean dataset to original
 sum(new_clean$Survived) # number of passengers that survived
-table(new_clean$Survived)# number of people that survived(1) and number of people that died(0) fro clean 
+table(new_clean$Survived)# number of people that survived(1) and number of people that died(0) for clean 
 table(train$Survived)# number of people that survived(1) and number of people that died(0) from original table
 mean(new_clean$Survived) # proportion of people that survived in clean
 mean(train$Survived)# proportion of people that survived in original set. can see it's slightly less than for clean
@@ -65,7 +65,7 @@ P1 <- predict.glm(object=M1, newdata=new_clean[test, ], type="response") # compu
 
 summary(M1)
 # Pr(>|z|) - smaller p val means that good evidence that predictor is related to survival.
-# Predictors with +ve slope raises log odds which raises odds and probability f survival , -ve slope lowers probability of survival.
+# Predictors with +ve slope raises log odds which raises odds and probability of survival , -ve slope lowers probability of survival.
 exp(M1$coefficients) # Holding all other variables fixed, each value is the factor the odds of survival are multiplied by for a one-unit increase so below 1 lowers the odds and above 1 raises them. the y-intercept is not interpreted because no passenger has every predictor at 0.
 summary(P1) # stats like mean and median for the predicted probabilities
 length(P1)==length(test) # CHECK length of P1 is equal to length of test set
@@ -90,7 +90,7 @@ threshold2 <- 1*(P1>0.3)
 conf0.3 <- table(new_clean$Survived[test], threshold2)
 conf0.3
 threshold3 <- 1*(P1>0.0)
-conf0.0 <- table(new_clean$Survived[test], threshold3) # when the threshold is 0 every p is above the the cutoff so everyone is guessed to have survived.
+conf0.0 <- table(new_clean$Survived[test], threshold3) # when the threshold is 0 every p is above the cutoff so everyone is guessed to have survived.
 conf0.0
 
 #Plot ROC curve and check AUC
