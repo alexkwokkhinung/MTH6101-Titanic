@@ -8,14 +8,13 @@ train <- read.csv("train.csv", stringsAsFactors = FALSE,
                   na.strings = c("", "NA"))
 dim(train)
 
-#part 1
+#TASK 1 - load, clean and explore data; split the fit the full model
 #Upload dataset to R and clean
-
 train_without_cabin <- train[, c("Survived","Pclass","Sex","Age","SibSp","Parch","Fare","Embarked")] # keeps only the 8 columns the project uses so it drops Cabin since cabin has a lot of empty cells. returns a table with 891 rows and 8 columns. 
 new_clean <- train_without_cabin[complete.cases(train_without_cabin), ] # table of cases without NA's
-nrow(train)-nrow(new_clean)==179 # CHECK if everything adds up
+nrow(train)-nrow(new_clean)==179 # CHECK if everything adds up #REDUNDANT
 nrow(new_clean) # number of rows in cleaned train
-colSums(is.na(new_clean)) # CHECK how many entries in each column are NA, should return 0.
+colSums(is.na(new_clean)) # CHECK how many entries in each column are NA, should return 0. #REDUNDANT
 
 #Compare clean dataset to original
 sum(new_clean$Survived) # number of passengers that survived
@@ -98,10 +97,12 @@ roc_curve <- roc(response=new_clean$Survived[test], predictor=P1)
 plot(roc_curve) # plots ROC curve. y axis is rate of people that actually survived that model says survived (Sensitivity). x axis (from right to left) is the share of people who died that the model guessed as non-survivors (Specificity). each point in the curve is one threshold.
 auc(roc_curve) # Area under roc curve. shows if we picked a survivor and a non-survivor from the test set at random whats the probability p (i.e. the probability of survival that the model gives) is greater for the survivor than the non-survivor.
 
-#part 2
+# TASK 2 - Reduced model comparison
 M2 <- glm(Survived ~ Pclass + Sex + Age + SibSp + Fare, data = new_clean[training, ], family = "binomial")
 summary(M2)
+exp(M2$coefficients)
 
+#Training set comparison
 P_train_full <- predict.glm(M1, newdata = new_clean[training, ], type = "response")
 P_train_reduced <- predict.glm(M2, newdata = new_clean[training, ], type = "response")
 roc_full_train <- roc(response = new_clean$Survived[training], predictor = P_train_full)
@@ -115,18 +116,14 @@ legend("bottomright",
        legend = c("Full model", "Reduced model"),
        col = c("blue", "red"),
        lwd = 2)
-selected_model <- M2
-P_selected <- predict.glm(selected_model,
-                          newdata = new_clean[test, ],
-                          type = "response")
-roc_selected <- roc(response = new_clean$Survived[test],
-                    predictor = P_selected)
-plot(roc_selected,
-     main = "ROC Curve: Selected Logistic Model")
+
+selected_model <- M2 # we pick M2 model as it has very similar results with fewer predictors
+P_selected <- predict.glm(selected_model, newdata = new_clean[test, ], type = "response")
+roc_selected <- roc(response = new_clean$Survived[test], predictor = P_selected)
+plot(roc_selected, main = "ROC Curve: Selected Logistic Model")
 
 auc(roc_selected)
-summary(selected_model)
-exp(selected_model$coefficients)
+# the selected model M2's coefficients from above are explored in the report
 
 #part 3
 raw <- read.csv("data/train.csv", na.strings = c("", "NA"), stringsAsFactors = FALSE)
@@ -269,6 +266,14 @@ train_clust <- agnes(dist_matrix, method = "average")
 # Dendogram
 plot(train_clust, main = "Agglomerative Clustering with Average Linkage", xlab = "Passengers", ylab = "Distance")
 
+
+# Into 3 clusters
+clusters3<- cutree(train_clust, k=3)
+train_final$Cluster3 <- clusters3
+table(train_final$Cluster3, train_final$Survived)
+survival_prop3 <- prop.table(table(train_final$Cluster3, train_final$Survived), margin=1)*100
+survival_prop3
+
 # Into 4 clusters
 clusters4 <- cutree(train_clust, k=4)
 train_final$Cluster4 <- clusters4
@@ -277,14 +282,7 @@ table(train_final$Cluster4, train_final$Survived)
 survival_prop4 <- prop.table(table(train_final$Cluster4, train_final$Survived), margin=1)*100
 survival_prop4
 
-# Into 5 clusters
-clusters5<- cutree(train_clust, k=5)
-train_final$Cluster5 <- clusters5
-table(train_final$Cluster5, train_final$Survived)
-survival_prop5 <- prop.table(table(train_final$Cluster5, train_final$Survived), margin=1)*100
-survival_prop5
-
-# Compare mean values across all 4 clusters
+# Compare mean values across all 3 clusters
 aggregate(
   cbind(
     Female = train_final$Sex,
@@ -296,7 +294,7 @@ aggregate(
     Parch = train_final$Parch,
     Fare = train_final$Fare,
     Survived = train_final$Survived
-  ) ~ train_final$Cluster4,
+  ) ~ train_final$Cluster3,
   data = train_final,
   FUN = mean
 )
