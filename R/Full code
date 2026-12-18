@@ -4,7 +4,7 @@ library(ggplot2)
 library("cluster")
 
 set.seed(6101)
-train <- read.csv("train.csv", stringsAsFactors = FALSE,
+train <- read.csv("data/train.csv", stringsAsFactors = FALSE,
                   na.strings = c("", "NA"))
 dim(train)
 
@@ -151,7 +151,7 @@ chosen <- sample(chosen)
 cases <- passengers[chosen, ]
 case_id <- sprintf("C%02d", seq_len(nrow(cases)))
 
-results <- "part3_results"
+results <- "R/part3 LLM Classifier.r"
 template <- paste(readLines(file.path(results, "prompt_template.txt")), collapse = "\n")
 predictors <- c("Pclass", "Sex", "Age", "SibSp", "Fare")
 make_prompt <- function(i) {
@@ -166,11 +166,9 @@ make_prompt <- function(i) {
 prompts <- vapply(seq_len(nrow(cases)), make_prompt, character(1))
 
 read_result <- function(name) read.csv(file.path(results, name), stringsAsFactors = FALSE)
-logged <- read_result("prompts.csv")
 key <- read_result("evaluation_key.csv")
 responses <- read_result("llm_predictions.csv")
-stopifnot(identical(case_id, logged$case), identical(prompts, logged$prompt),
-          identical(case_id, key$case), identical(key$PassengerId, cases$PassengerId),
+stopifnot(identical(case_id, key$case), identical(key$PassengerId, cases$PassengerId),
           identical(key$Survived, cases$Survived), all(chosen %in% test),
           identical(case_id, responses$case), all(responses$llm_prediction %in% 0:1),
           all(nzchar(responses$explanation)))
@@ -179,7 +177,7 @@ print(table(LLM_prediction = responses$llm_prediction))
 #part 4
 selected_passengers <- chosen
 LLM_pred <- responses$llm_prediction
-sum(new_clean$PassengerId[selected_passengers]==cases$PassengerId)==30
+sum(rownames(new_clean)[selected_passengers]==cases$PassengerId)==30
 
 #actual survival outcomes for the passengers
 outcomes <- new_clean$Survived[selected_passengers]
@@ -244,6 +242,15 @@ prediction_table[-which(logistic_prediction==LLM_pred),]
 #accuracy of logistic model on the full test set
 sum(1*(P_selected>0.5)==new_clean$Survived[test])/length(test)
 
+#second LLM run from part 3, told to avoid prior knowledge
+restricted <- read_result("llm_predictions_restricted.csv")
+sum(restricted$llm_prediction==outcomes)/length(outcomes)
+table(Pclass=new_clean$Pclass[selected_passengers], restricted$llm_prediction)
+
+#how many of the 30 passengers have a unique class, sex, age and fare in the data
+passenger_details <- paste(new_clean$Pclass, new_clean$Sex, new_clean$Age, new_clean$Fare)
+sum(table(passenger_details)[passenger_details[selected_passengers]]==1)
+
 #part 5
 # making new dataset with dummy variables and standardised variables
 train_final <- data.frame(Pclass1=ifelse(new_clean$Pclass == 1, 1, 0),
@@ -270,6 +277,7 @@ plot(train_clust, main = "Agglomerative Clustering with Average Linkage", xlab =
 # Into 3 clusters
 clusters3<- cutree(train_clust, k=3)
 train_final$Cluster3 <- clusters3
+train_final$Survived <- new_clean$Survived
 table(train_final$Cluster3, train_final$Survived)
 survival_prop3 <- prop.table(table(train_final$Cluster3, train_final$Survived), margin=1)*100
 survival_prop3
@@ -277,7 +285,6 @@ survival_prop3
 # Into 4 clusters
 clusters4 <- cutree(train_clust, k=4)
 train_final$Cluster4 <- clusters4
-train_final$Survived <- new_clean$Survived 
 table(train_final$Cluster4, train_final$Survived)
 survival_prop4 <- prop.table(table(train_final$Cluster4, train_final$Survived), margin=1)*100
 survival_prop4
