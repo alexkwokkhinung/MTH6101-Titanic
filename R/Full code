@@ -126,27 +126,13 @@ auc(roc_selected)
 # the selected model M2's coefficients from above are explored in the report
 
 #part 3
-raw <- read.csv("data/train.csv", na.strings = c("", "NA"), stringsAsFactors = FALSE)
-fields <- c("Survived", "Pclass", "Sex", "Age", "SibSp", "Parch", "Fare", "Embarked")
-passengers <- raw[complete.cases(raw[fields]), ]
-survivors <- which(passengers$Survived == 1)
-deaths <- which(passengers$Survived == 0)
-
-RNGkind("Mersenne-Twister", "Inversion", "Rejection")
-set.seed(1)
-training <- c(sample(survivors, round(0.8 * length(survivors))),
-              sample(deaths, round(0.8 * length(deaths))))
-test <- setdiff(seq_len(nrow(passengers)), training)
-
-full <- glm(Survived ~ Pclass + Sex + Age + SibSp + Parch + Fare + Embarked,
-            data = passengers[training, ], family = binomial())
-reduced <- update(full, . ~ . - Parch - Embarked)
-print(AIC(full, reduced))
-stopifnot(AIC(reduced) < AIC(full))
+passengers <- train[rownames(new_clean), ]
+print(AIC(M1, M2))
+stopifnot(AIC(M2) < AIC(M1))
 
 set.seed(6103)
-chosen <- c(sample(intersect(test, survivors), 12),
-            sample(intersect(test, deaths), 18))
+chosen <- c(sample(intersect(test, nc_survived), 12),
+            sample(intersect(test, nc_died), 18))
 chosen <- sample(chosen)
 cases <- passengers[chosen, ]
 case_id <- sprintf("C%02d", seq_len(nrow(cases)))
@@ -166,9 +152,11 @@ make_prompt <- function(i) {
 prompts <- vapply(seq_len(nrow(cases)), make_prompt, character(1))
 
 read_result <- function(name) read.csv(file.path(results, name), stringsAsFactors = FALSE)
+logged <- read_result("prompts.csv")
 key <- read_result("evaluation_key.csv")
 responses <- read_result("llm_predictions.csv")
-stopifnot(identical(case_id, key$case), identical(key$PassengerId, cases$PassengerId),
+stopifnot(identical(case_id, logged$case), identical(prompts, logged$prompt),
+          identical(case_id, key$case), identical(key$PassengerId, cases$PassengerId),
           identical(key$Survived, cases$Survived), all(chosen %in% test),
           identical(case_id, responses$case), all(responses$llm_prediction %in% 0:1),
           all(nzchar(responses$explanation)))
