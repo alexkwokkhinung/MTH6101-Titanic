@@ -1,0 +1,421 @@
+case,prompt
+C01,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 2
+Sex: male
+Age: 52
+Number of siblings or spouses aboard: 0
+Fare: 13
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C02,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: female
+Age: 18
+Number of siblings or spouses aboard: 0
+Fare: 9.8417
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C03,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: male
+Age: 20
+Number of siblings or spouses aboard: 0
+Fare: 9.5
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C04,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 2
+Sex: male
+Age: 37
+Number of siblings or spouses aboard: 1
+Fare: 26
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C05,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: male
+Age: 7
+Number of siblings or spouses aboard: 4
+Fare: 39.6875
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C06,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: female
+Age: 18
+Number of siblings or spouses aboard: 1
+Fare: 227.525
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C07,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: male
+Age: 50
+Number of siblings or spouses aboard: 1
+Fare: 106.425
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C08,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 2
+Sex: female
+Age: 25
+Number of siblings or spouses aboard: 1
+Fare: 30
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C09,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: female
+Age: 31
+Number of siblings or spouses aboard: 0
+Fare: 8.6833
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C10,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 2
+Sex: female
+Age: 32.5
+Number of siblings or spouses aboard: 0
+Fare: 13
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C11,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: male
+Age: 16
+Number of siblings or spouses aboard: 0
+Fare: 9.2167
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C12,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: male
+Age: 23.5
+Number of siblings or spouses aboard: 0
+Fare: 7.2292
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C13,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: male
+Age: 19
+Number of siblings or spouses aboard: 0
+Fare: 10.1708
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C14,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: male
+Age: 35
+Number of siblings or spouses aboard: 0
+Fare: 7.8958
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C15,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: female
+Age: 63
+Number of siblings or spouses aboard: 0
+Fare: 9.5875
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C16,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: female
+Age: 39
+Number of siblings or spouses aboard: 1
+Fare: 110.8833
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C17,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: female
+Age: 16
+Number of siblings or spouses aboard: 0
+Fare: 7.75
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C18,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: male
+Age: 28
+Number of siblings or spouses aboard: 0
+Fare: 9.5
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C19,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: male
+Age: 56
+Number of siblings or spouses aboard: 0
+Fare: 30.6958
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C20,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: male
+Age: 28
+Number of siblings or spouses aboard: 0
+Fare: 35.5
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C21,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: female
+Age: 30
+Number of siblings or spouses aboard: 0
+Fare: 93.5
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C22,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 2
+Sex: male
+Age: 23
+Number of siblings or spouses aboard: 2
+Fare: 11.5
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C23,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: female
+Age: 40
+Number of siblings or spouses aboard: 1
+Fare: 9.475
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C24,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: male
+Age: 42
+Number of siblings or spouses aboard: 1
+Fare: 52
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C25,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: female
+Age: 32
+Number of siblings or spouses aboard: 1
+Fare: 15.5
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C26,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: male
+Age: 32
+Number of siblings or spouses aboard: 0
+Fare: 30.5
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C27,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 1
+Sex: male
+Age: 45
+Number of siblings or spouses aboard: 1
+Fare: 83.475
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C28,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: male
+Age: 22
+Number of siblings or spouses aboard: 0
+Fare: 7.25
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C29,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 2
+Sex: female
+Age: 24
+Number of siblings or spouses aboard: 2
+Fare: 27
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
+C30,"You are a binary classifier predicting passenger survival on the Titanic.
+Using only the passenger characteristics below, predict whether this passenger survived.
+
+Passenger class: 3
+Sex: female
+Age: 37
+Number of siblings or spouses aboard: 0
+Fare: 9.5875
+
+Return only a binary prediction (0 = did not survive, 1 = survived) and one short sentence explaining the prediction.
+Use this format:
+Prediction: 0 or 1
+Explanation: ...
+Do not search for or attempt to identify the passenger."
