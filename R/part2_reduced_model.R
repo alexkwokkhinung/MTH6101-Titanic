@@ -38,6 +38,7 @@ legend("bottomright",
        legend = c("Full model", "Reduced model"),
        col = c("blue", "red"),
        lwd = 2)
+selected_model <- M2
 P_selected <- predict.glm(selected_model,
                           newdata = new_clean[test, ],
                           type = "response")
