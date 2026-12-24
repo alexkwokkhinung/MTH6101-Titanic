@@ -97,7 +97,7 @@ roc_curve <- roc(response=new_clean$Survived[test], predictor=P1)
 plot(roc_curve) # plots ROC curve. y axis is rate of people that actually survived that model says survived (Sensitivity). x axis (from right to left) is the share of people who died that the model guessed as non-survivors (Specificity). each point in the curve is one threshold.
 auc(roc_curve) # Area under roc curve. shows if we picked a survivor and a non-survivor from the test set at random whats the probability p (i.e. the probability of survival that the model gives) is greater for the survivor than the non-survivor.
 
-# TASK 2 - Reduced model comparison
+# TASK 2 - Logistic model comparison
 M2 <- glm(Survived ~ Pclass + Sex + Age + SibSp + Fare, data = new_clean[training, ], family = "binomial")
 summary(M2)
 exp(M2$coefficients)
@@ -125,7 +125,7 @@ plot(roc_selected, main = "ROC Curve: Selected Logistic Model")
 auc(roc_selected)
 # the selected model M2's coefficients from above are explored in the report
 
-#part 3
+# Task 3 - LLM
 passengers <- train[rownames(new_clean), ]
 print(AIC(M1, M2))
 stopifnot(AIC(M2) < AIC(M1))
@@ -162,7 +162,7 @@ stopifnot(identical(case_id, logged$case), identical(prompts, logged$prompt),
           all(nzchar(responses$explanation)))
 print(table(LLM_prediction = responses$llm_prediction))
 
-#part 4
+# Task 4 - Comparison of classification performance
 selected_passengers <- chosen
 LLM_pred <- responses$llm_prediction
 sum(rownames(new_clean)[selected_passengers]==cases$PassengerId)==30
@@ -239,12 +239,12 @@ table(Pclass=new_clean$Pclass[selected_passengers], restricted$llm_prediction)
 passenger_details <- paste(new_clean$Pclass, new_clean$Sex, new_clean$Age, new_clean$Fare)
 sum(table(passenger_details)[passenger_details[selected_passengers]]==1)
 
-#part 5
+# Task 5 - Agglomerative clustering
 # making new dataset with dummy variables and standardised variables
 train_final <- data.frame(Pclass1=ifelse(new_clean$Pclass == 1, 1, 0),
                           Pclass2=ifelse(new_clean$Pclass == 2, 1, 0),
                           Pclass3=ifelse(new_clean$Pclass == 3, 1, 0),
-                          Sex=ifelse(new_clean$Sex == "female", 1, 0),
+                          Sex=ifelse(new_clean$Sex == "male", 1, 0),
                           Age=scale(new_clean$Age),
                           SibSp=scale(new_clean$SibSp),
                           Parch=scale(new_clean$Parch),
@@ -280,7 +280,7 @@ survival_prop4
 # Compare mean values across all 3 clusters
 aggregate(
   cbind(
-    Female = train_final$Sex,
+    Male = train_final$Sex,
     Pclass1 = train_final$Pclass1,
     Pclass2 = train_final$Pclass2,
     Pclass3 = train_final$Pclass3,
