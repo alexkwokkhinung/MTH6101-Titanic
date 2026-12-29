@@ -94,7 +94,7 @@ conf0.0
 
 #Plot ROC curve and check AUC
 roc_curve <- roc(response=new_clean$Survived[test], predictor=P1) 
-plot(roc_curve) # plots ROC curve. y axis is rate of people that actually survived that model says survived (Sensitivity). x axis (from right to left) is the share of people who died that the model guessed as non-survivors (Specificity). each point in the curve is one threshold.
+plot(roc_curve, main = "Test ROC: Full Model (AUC = 0.835)") # plots ROC curve. y axis is rate of people that actually survived that model says survived (Sensitivity). x axis (from right to left) is the share of people who died that the model guessed as non-survivors (Specificity). each point in the curve is one threshold.
 auc(roc_curve) # Area under roc curve. shows if we picked a survivor and a non-survivor from the test set at random whats the probability p (i.e. the probability of survival that the model gives) is greater for the survivor than the non-survivor.
 
 # TASK 2 - Logistic model comparison
